@@ -10,6 +10,7 @@
 body{margin:0;background:#e9edf1;color:#263746;font:10pt/1.28 Arial,"Noto Sans",sans-serif}
 .toolbar{max-width:210mm;margin:14px auto 8px;display:flex;justify-content:space-between;gap:12px;align-items:center;font:13px Arial,sans-serif}
 .toolbar a,.toolbar button{color:#005a9c;text-decoration:none;background:#fff;border:1px solid #cbd5df;border-radius:5px;padding:7px 11px;cursor:pointer}
+.toolbar a[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .paper{width:210mm;min-height:297mm;margin:0 auto 16px;padding:12mm 15mm;background:#fff;box-shadow:0 2px 14px #0002}
 .header{display:grid;grid-template-columns:1fr 29mm;gap:10mm;align-items:start;margin-bottom:5mm}
 .eyebrow{font-size:8pt;font-weight:bold;letter-spacing:1.2px;color:var(--grey)}
@@ -37,7 +38,12 @@ li{margin:.65mm 0}
 </style>
 </head>
 <body>
-<div class="toolbar"><a href="../../index.html">← Back to profile</a><button onclick="window.print()">Print / Save as PDF</button></div>
+<div class="toolbar"><a href="../../index.html">← Back to profile</a><a href="#" data-pdf-path="downloads/Ruozhao_Yang_CV.pdf" aria-disabled="true">Download original PDF</a><button onclick="window.print()">Print / Save as PDF</button></div>
+<script>
+fetch("downloads/Ruozhao_Yang_CV.pdf",{method:"HEAD",cache:"no-store"}).then(r=>{
+  if(r.ok){const a=document.querySelector("[data-pdf-path]");a.href="downloads/Ruozhao_Yang_CV.pdf";a.removeAttribute("aria-disabled");a.setAttribute("download","");}
+}).catch(()=>{});
+</script>
 
 <section class="paper">
   <header class="header">
