@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruozhao Yang · One-page CV</title>
+<style>
+:root{--ink:#1d2730;--muted:#5d6872;--blue:#174d78;--line:#d5dce3}
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf1;color:var(--ink);font:9pt/1.25 Arial,"Noto Sans",sans-serif}
+.toolbar{max-width:216mm;margin:14px auto 8px;display:flex;justify-content:space-between;align-items:center;font:13px Arial,sans-serif}
+.toolbar a,.toolbar button{color:var(--blue);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:5px;padding:7px 11px;cursor:pointer}
+.paper{width:216mm;min-height:279mm;margin:0 auto 16px;padding:10mm 12mm;background:#fff;box-shadow:0 2px 14px #0002}
+h1{font-size:21pt;letter-spacing:.3px;margin:0 0 1mm;color:#172f45}
+.sub{font-size:9pt;color:var(--muted);margin:0 0 1.5mm}
+.contact{font-size:8.5pt;margin:0 0 1.2mm}
+.summary{font-size:8.5pt;margin:0 0 3mm}
+.section{margin-top:2.6mm}
+h2{font-size:10pt;letter-spacing:.5px;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:.6mm;margin:0 0 1.3mm}
+.entry{display:grid;grid-template-columns:1fr auto;gap:3mm;margin:0 0 1.2mm;break-inside:avoid}
+.title{font-weight:bold}
+.when{font-size:8pt;color:var(--muted);white-space:nowrap}
+.subline{font-size:8pt;color:var(--muted);font-style:italic;margin:.2mm 0 .5mm}
+p{margin:.4mm 0}
+ul{margin:.4mm 0 1mm;padding-left:4mm}
+li{margin:.35mm 0}
+.course-grid{display:grid;grid-template-columns:30mm 1fr;gap:2mm;margin:.35mm 0}
+.course-grid strong{color:#303b45}
+.small{font-size:8.2pt}
+.footer{border-top:1px solid var(--line);margin-top:2.5mm;padding-top:1mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted)}
+@media(max-width:760px){.toolbar{margin:10px;padding:0 10px}.paper{width:100%;min-height:0;padding:22px 18px;margin-bottom:10px;box-shadow:none}.entry{grid-template-columns:1fr;gap:0}.when{white-space:normal}}
+@media print{@page{size:Letter;margin:0}body{background:#fff;font-size:8.4pt}.toolbar{display:none}.paper{width:216mm;height:279mm;min-height:279mm;margin:0;padding:10mm 12mm;box-shadow:none;overflow:hidden}}
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="../../index.html">← Back to profile</a><button onclick="window.print()">Print / Save as PDF</button></div>
+<main class="paper">
+  <header>
+    <h1>Ruozhao Yang</h1>
+    <p class="sub">Tsinghua University · Weiyang College · Mathematics and Physics · Second-year undergraduate · Class 53</p>
+    <p class="contact">yrc25@mails.tsinghua.edu.cn &nbsp; | &nbsp; GitHub: YangAn8800</p>
+    <p class="summary">71 credits · GPA 3.974 / 4.000 · Rank 1 of 297 at the end of the first-year summer term<br>Full grade points in all GPA-bearing courses except one general education course and Military Skills</p>
+  </header>
+
+  <section class="section">
+    <h2>Selected Coursework</h2>
+    <div class="course-grid"><strong>Math &amp; physics</strong><span>Advanced Linear Algebra A+, Mathematical Analysis A, Discrete Mathematics A+, Elementary Number Theory A, Fundamentals of Physics A−</span></div>
+    <div class="course-grid"><strong>Computer science</strong><span>Advanced Python Programming A−, Object-Oriented Programming A−</span></div>
+    <div class="course-grid"><strong>In progress</strong><span>Numerical Analysis, Abstract Algebra, Computer Organization, Computer Networks, Computer Architecture, Data Structures</span></div>
+    <div class="course-grid"><strong>Self-study &amp; auditing</strong><span>Intro to Computer Systems, Intro to AI, Machine Learning, Formal Languages and Automata, Digital Logic Circuits</span></div>
+  </section>
+
+  <section class="section">
+    <h2>Research Experience</h2>
+    <div class="entry"><div class="title">Physics-Informed Neural Networks (PINNs) · INET</div><div class="when">Student Research Training · Sep 2025–Oct 2026</div></div>
+    <ul>
+      <li>Built and evaluated a 1D neutron diffusion solver with hard boundary constraints for layers each spanning 1.4% of the domain.</li>
+      <li>Used dual-weighted residuals to bound outflow error without the exact solution and proved a truncation criterion.</li>
+      <li>With a loss based on this bound, median relative outflow error fell from 11.06% to 0.0362% in three matched-seed tests. The median full-domain error bound was about 3.3× the median error.</li>
+    </ul>
+    <div class="entry"><div class="title">Mechanical Engineering · Cross-Medium Localization of Low-Frequency Sources</div><div class="when">Experiment support · Jan 2026</div></div>
+    <div class="entry"><div class="title">Mechanical Engineering · Air–Water Localization and Interaction for Robotic Fish</div><div class="when">Experiment support · Jul 2026</div></div>
+  </section>
+
+  <section class="section">
+    <h2>Honors &amp; Competitions</h2>
+    <ul>
+      <li>Comprehensive Excellence Scholarship, Weiyang College · 2026; Academic Excellence Scholarship, Weiyang College · 2026.</li>
+      <li>Finalist, 2026 Mathematical Contest in Modeling (MCM) · Team member.</li>
+      <li>Zhili Star, Zhili Cup AI Agent Competition · Team lead, ZIXU entry.</li>
+      <li>8th place, deepclue track, and 32nd place, antwar track, Tsinghua University AI Agent Competition.</li>
+      <li>Mathematics and Physics Competition · Second Prize and Special Award, Spring 2026 · Top-ranked Third Prize, Fall 2025.</li>
+      <li>Top-ranked Second Prize, Weiyang City AI Agent Competition · Team member; Tuozhu Cup Software Design Competition · Team lead; Third Prize, Lingjing Chuangxiang Freshman VR/AR Competition · Team lead.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Engineering Projects</h2>
+    <div class="entry"><div class="title">ZIXU · AI Learning Workspace · Independent Developer and Operator</div><div class="when">Summer 2026–Present</div></div>
+    <ul>
+      <li>Built a Next.js and FastAPI workspace for reading, AI Q&amp;A, notes, and knowledge cards, serving 110+ users.</li>
+      <li>Built hybrid keyword and vector search, page citations, and Q&amp;A on text and image selections with links to sources.</li>
+      <li>Built on-demand tool and skill calls and background jobs. Released the web app, Windows client, and Android public beta.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Leadership &amp; Volunteering</h2>
+    <p>Class 53 Academic Representative · Sep 2025–Sep 2026 &nbsp; | &nbsp; Student Union, Academic Affairs · Apr 2026–Present</p>
+    <p>Weiyang College Peer Tutor · Apr 2026–Present &nbsp; | &nbsp; Weiyang Student Representative · Nov 2026–Present</p>
+    <p>30.5 hours of volunteer service.</p>
+  </section>
+
+  <section class="section">
+    <h2>Writing</h2>
+    <p>Third Prize, “Tell the Story of Science.” Published “The River of Time: Wiles and the 358 Years of Fermat’s Last Theorem” in Tsinghua Youth Science &amp; Innovation.</p>
+    <p>Submitted the essay “The Red Door” to Tsinghua University’s 2026 Zhu Ziqing Literary Award.</p>
+  </section>
+
+  <section class="section">
+    <h2>Skills</h2>
+    <p>Python, C++, Linux, Git, PyTorch, TensorFlow, NumPy, pandas, Matplotlib.</p>
+    <p>Mathematical reasoning and modeling · Hardware and software design · ML model design and training.</p>
+    <p>Proficient with LLMs, Codex, and dsh. Quick to learn and apply new tools in development, debugging, and validation.</p>
+    <p>Able to read academic literature in English.</p>
+  </section>
+  <div class="footer"><span>Curriculum Vitae – Ruozhao Yang</span><span>Earlier one-page version</span></div>
+</main>
+</body>
+</html>
