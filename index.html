@@ -207,7 +207,10 @@ nav a:hover{color:var(--link);text-decoration:none}
   <div class="resume-actions">
     <a id="cv-open" href="assets/cv/europass.html" target="_blank" rel="noopener">在新窗口打开</a>
     <a href="assets/cv/europass.html" id="cv-print" target="_blank" rel="noopener">打开打印 / 保存 PDF 版本</a>
+    <a href="#" data-pdf-path="assets/cv/downloads/Ruozhao_Yang_CV.pdf" aria-disabled="true">下载最新版原始 PDF</a>
+    <a href="#" data-pdf-path="assets/cv/downloads/Ruozhao_Yang_CV_EN.pdf" aria-disabled="true">下载英文一页版原始 PDF</a>
   </div>
+  <p class="resume-note" id="cv-download-status">正在检查原始 PDF 下载文件……</p>
   <iframe class="resume-frame" id="cv-frame" title="简历在线预览" src="assets/cv/europass.html" loading="lazy"></iframe>
   <p class="resume-note">注：网页预览版保留简历内容，可通过页面中的 Print / Save as PDF 保存。两份原始 PDF 当前尚未上传至仓库。</p>
 </div>
@@ -224,6 +227,29 @@ nav a:hover{color:var(--link);text-decoration:none}
     print.href = path;
     buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
   }));
+
+  const pdfLinks = [...document.querySelectorAll("[data-pdf-path]")];
+  const status = document.getElementById("cv-download-status");
+  Promise.all(pdfLinks.map(async link => {
+    const path = link.dataset.pdfPath;
+    try {
+      const response = await fetch(path, {method:"HEAD", cache:"no-store"});
+      if (response.ok) {
+        link.href = path;
+        link.removeAttribute("aria-disabled");
+        link.setAttribute("download", "");
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  })).then(results => {
+    const ready = results.filter(Boolean).length;
+    if (status) {
+      status.textContent = ready === pdfLinks.length
+        ? "两份原始 PDF 已就绪，可直接下载。"
+        : "原始 PDF 尚待上传至 assets/cv/downloads/；上传后下载链接会自动启用。";
+    }
+  });
 })();
 </script>
 
