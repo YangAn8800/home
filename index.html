@@ -76,6 +76,16 @@ nav a:hover{color:var(--link);text-decoration:none}
   a{color:var(--ink)}
   .card{break-inside:avoid}
 }
+
+.resume-panel{border:1px solid var(--line);border-radius:8px;padding:18px;margin:22px 0;background:#fff}
+.resume-controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.resume-controls button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px;padding:8px 13px;cursor:pointer}
+.resume-controls button[aria-pressed="true"]{background:#e8f0f8;border-color:#8aaaca;color:#164e7b;font-weight:700}
+.resume-actions{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}
+.resume-frame{width:100%;height:780px;border:1px solid var(--line);border-radius:6px;background:#f5f6f8}
+.resume-note{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.resume-frame{height:720px}}
+
 </style>
 </head>
 <body>
@@ -97,7 +107,7 @@ nav a:hover{color:var(--link);text-decoration:none}
 </header>
 
 <nav>
-  <a href="#honor">荣誉</a><a href="#courses">课程</a><a href="#awards">竞赛获奖</a><a href="#research">科研</a><a href="#projects">项目</a><a href="#writing">文艺</a><a href="#shegong">社工志愿</a><a href="#log">近况</a><a href="#contact">联系</a>
+  <a href="#resume">简历</a><a href="#honor">荣誉</a><a href="#courses">课程</a><a href="#awards">竞赛获奖</a><a href="#research">科研</a><a href="#projects">项目</a><a href="#writing">文艺</a><a href="#shegong">社工志愿</a><a href="#log">近况</a><a href="#contact">联系</a>
 </nav>
 
 <div class="pad">
@@ -185,6 +195,37 @@ nav a:hover{color:var(--link);text-decoration:none}
   <li><time>2026.08</time><span>参加"人本智能 · 智慧物流"深圳社会实践，任宣传组，负责记录与撰稿</span></li>
   <li><time>2026.07</time><span>协助机械系开展面向机器鱼的水空跨介质定位与交互实验</span></li>
 </ul>
+
+
+<h2 id="resume">简历 / Curriculum Vitae</h2>
+<div class="resume-panel">
+  <p>选择简历版本，在线查看完整内容。建议申请科研、暑研或国际项目时优先使用最新版 Europass CV。</p>
+  <div class="resume-controls" role="group" aria-label="选择简历版本">
+    <button type="button" data-cv="assets/cv/europass.html" data-label="最新版 · Europass CV" aria-pressed="true">最新版 · Europass CV</button>
+    <button type="button" data-cv="assets/cv/one-page.html" data-label="英文一页版 · 历史版本" aria-pressed="false">英文一页版 · 历史版本</button>
+  </div>
+  <div class="resume-actions">
+    <a id="cv-open" href="assets/cv/europass.html" target="_blank" rel="noopener">在新窗口打开</a>
+    <a href="assets/cv/europass.html" id="cv-print" target="_blank" rel="noopener">打开打印 / 保存 PDF 版本</a>
+  </div>
+  <iframe class="resume-frame" id="cv-frame" title="简历在线预览" src="assets/cv/europass.html" loading="lazy"></iframe>
+  <p class="resume-note">注：网页预览版保留简历内容，可通过页面中的 Print / Save as PDF 保存。两份原始 PDF 当前尚未上传至仓库。</p>
+</div>
+<script>
+(() => {
+  const buttons = document.querySelectorAll("[data-cv]");
+  const frame = document.getElementById("cv-frame");
+  const open = document.getElementById("cv-open");
+  const print = document.getElementById("cv-print");
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const path = button.dataset.cv;
+    frame.src = path;
+    open.href = path;
+    print.href = path;
+    buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+  }));
+})();
+</script>
 
 </div>
 
